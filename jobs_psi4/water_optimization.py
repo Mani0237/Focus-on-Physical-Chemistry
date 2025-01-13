@@ -17,4 +17,17 @@ method = 'scf'
 basis = 'sto-3g'
 
 # perform a geometry optimization
-psi4.optimize(f'{method}/{basis}')
+psi4.optimize(f'{method}/{basis}') 
+
+basis_sets = ['sto-3g', '6-31G', 'cc-pVDZ']
+
+for basis in basis_sets:
+    energy = psi4.energy(f'scf/{basis}')
+    print(f"Energy with {basis}: {energy} Hartree")
+
+
+dft_functionals = ['b3lyp', 'pbe', 'm06-2x']
+
+for functional in dft_functionals:
+    energy = psi4.energy(f'{functional}/6-31G*')
+    print(f"Energy with {functional}: {energy} Hartree")
